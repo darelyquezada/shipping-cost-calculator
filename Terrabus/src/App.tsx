@@ -29,6 +29,7 @@ function App() {
   const [tipoEnvio, setTipoEnvio] = useState<'normal' | 'prioritario'>('normal');
   const [error, setError] = useState('');
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [isHelpOpen, setIsHelpOpen] = useState(false);
 
   useEffect(() => {
     localStorage.setItem('terrabus_packages', JSON.stringify(packages));
@@ -334,6 +335,29 @@ function App() {
 
         </div>
       </main>
+
+      {/* Botón de Ayuda */}
+      <div className="help-button-container">
+        <button className="help-button" onClick={() => setIsHelpOpen(true)} title="Ayuda">?</button>
+      </div>
+
+      {/* Modal de Ayuda */}
+      {isHelpOpen && (
+        <div className="help-modal-overlay" onClick={() => setIsHelpOpen(false)}>
+          <div className="help-modal-content" onClick={(e) => e.stopPropagation()}>
+            <button className="close-help-btn" onClick={() => setIsHelpOpen(false)}>✕</button>
+            <h2>Ayuda del Cotizador</h2>
+            <p>Bienvenido al cotizador de envíos de Terrabus. Aquí te explicamos cómo utilizarlo:</p>
+            <ul>
+              <li><strong>Tipo de envío:</strong> Selecciona entre "Normal" o "Prioritario" para definir la tarifa base.</li>
+              <li><strong>Agregar Paquetes:</strong> Ingresa la cantidad, peso y dimensiones (largo, alto, ancho en cm) de cada paquete. Luego haz clic en "Añadir Paquete".</li>
+              <li><strong>Edición:</strong> Puedes editar (✎) o eliminar (✕) un paquete previamente añadido usando los botones en la tabla.</li>
+              <li><strong>Cálculo:</strong> El sistema calculará el costo por volumen y por peso, aplicando siempre el mayor de los dos (marcado en negrita o con color resaltado).</li>
+            </ul>
+            <p>El costo total agrupa todo el volumen y el peso de tu envío para calcular de forma global el precio final.</p>
+          </div>
+        </div>
+      )}
     </>
   );
 }
